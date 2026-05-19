@@ -11,8 +11,9 @@ Companion blog post:
 
 Stack: React Router 7.15 (framework mode, middleware enabled) ·
 `remix-i18next` 7.5 · i18next 26 · react-i18next 17 ·
-`i18next-locize-backend` 10 · `locize` 4.0.23 (with the SSR-safe
-isInIframe fix shipped today) · React 19 · Vite 7.
+`i18next-locize-backend` 10 · `locize` 4.0.24 (with the SSR-safe
+isInIframe fix and the hydration-mismatch popup fix) ·
+React 19 · Vite 7.
 
 > Migrating from Remix v2? See the companion
 > [`locize-remix-i18next-example`](https://github.com/locize/locize-remix-i18next-example)
@@ -70,7 +71,7 @@ with `i18next-locize-backend` directly against the Locize CDN. This
 means content updates published in Locize show up on the next page
 view without a redeploy. The
 [`locize` in-context editor plugin](https://github.com/locize/locize)
-(append `?locize=true` to the URL) and dev-only
+(append `?incontext=true` to the URL) and dev-only
 [`locize-lastused`](https://github.com/locize/locize-lastused) for
 unused-key tracking round out the integration.
 
@@ -84,15 +85,28 @@ i18next requests a key that the loaded JSON doesn't yet have, it
 pushes the key to Locize so translators can fill it in — analogous
 to a build-time extraction step, but live during dev.
 
-### `locize@4.0.23` SSR safety
+### `locize@4.0.24` SSR + hydration safety
 
-The `locize` package's `isInIframe` detection was fixed in 4.0.23
-([changelog](https://github.com/locize/locize/blob/master/CHANGELOG.md))
-to correctly return `false` in Node 20+ SSR builds. Prior versions
-incorrectly evaluated `self !== top` (since `self` is now `globalThis`
-in modern Node) and made locize believe it was inside the Locize
-editor iframe during SSR rendering. The fix matters anywhere React
-Router v7 renders on the server — i.e. always in framework mode.
+Two recent fixes in the `locize` package matter specifically for React
+Router v7 framework mode (full details in the
+[changelog](https://github.com/locize/locize/blob/master/CHANGELOG.md)):
+
+- **4.0.23** fixed `isInIframe` detection in Node 20+ SSR builds. Prior
+  versions evaluated `self !== top` (where `self` is now `globalThis`
+  in modern Node), making locize wrongly believe it was inside the
+  Locize editor iframe during the SSR pass.
+- **4.0.24** fixed the InContext editor popup disappearing when
+  `?incontext=true` is opened in apps that hydrate the whole document
+  via `hydrateRoot(document, ...)` — which RR v7 framework mode does
+  by default. React's hydration-mismatch recovery (triggered on the
+  client by `i18next-subliminal`'s invisible-marker post-processor)
+  was sweeping the popup out of `<body>` along with everything else it
+  didn't own. The popup now lives outside `<body>`, and a short-lived
+  MutationObserver re-attaches it (against the same iframe element,
+  preserving message ports) if a recovery still removes it. Same
+  release also re-resolves the iframe's `contentWindow` on every
+  outgoing postMessage so the editor handshake survives the iframe
+  re-navigation that the resurrection triggers.
 
 ## Production safety
 
