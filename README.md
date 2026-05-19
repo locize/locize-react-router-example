@@ -6,6 +6,9 @@ the RR-v7-targeting major) with
 [Locize](https://www.locize.com/?from=locize-react-router-example) for
 server-side language detection plus client-side translation loading.
 
+Companion blog post:
+[How to internationalize a React Router v7 app with remix-i18next](https://www.locize.com/blog/react-router-i18next?from=locize-react-router-example).
+
 Stack: React Router 7.15 (framework mode, middleware enabled) ·
 `remix-i18next` 7.5 · i18next 26 · react-i18next 17 ·
 `i18next-locize-backend` 10 · `locize` 4.0.23 (with the SSR-safe
@@ -13,6 +16,10 @@ isInIframe fix shipped today) · React 19 · Vite 7.
 
 > Migrating from Remix v2? See the companion
 > [`locize-remix-i18next-example`](https://github.com/locize/locize-remix-i18next-example)
+> (blog walkthrough:
+> [Part 1](https://www.locize.com/blog/remix-i18n?from=locize-react-router-example)
+> /
+> [Part 2](https://www.locize.com/blog/remix-i18next?from=locize-react-router-example))
 > which stays on Remix v2 + `remix-i18next` 6.x for projects that
 > haven't moved to React Router v7 framework mode yet.
 
