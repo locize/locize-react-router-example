@@ -1,0 +1,45 @@
+{
+  "name": "locize-react-router-example",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "React Router v7 framework mode + remix-i18next + Locize example. Server-side renders use bundled translations (synced via locize-cli at build time); client side fetches fresh translations from the Locize CDN with saveMissing + in-context editor support.",
+  "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "react-router build",
+    "dev": "react-router dev",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "downloadLocales": "locize download --project-id=f6d74b76-9677-4a0d-b400-86e1507397ab --ver=latest --cdn-type=pro --clean=true --path=./app/locales",
+    "syncLocales": "locize sync --project-id=f6d74b76-9677-4a0d-b400-86e1507397ab --ver=latest --cdn-type=pro --api-key=1c2bbc21-027d-4f41-995a-e8beb451cdef --path=./app/locales --dry=true"
+  },
+  "dependencies": {
+    "@react-router/node": "^7.15.1",
+    "@react-router/serve": "^7.15.1",
+    "i18next": "^26.2.0",
+    "i18next-browser-languagedetector": "^8.2.1",
+    "i18next-locize-backend": "^10.0.0",
+    "isbot": "^5.1.32",
+    "locize": "^4.0.23",
+    "locize-lastused": "^5.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-i18next": "^17.0.8",
+    "react-router": "^7.15.1",
+    "remix-i18next": "^7.5.0"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.15.1",
+    "@types/node": "^24.7.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "locize-cli": "^12.1.1",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}
