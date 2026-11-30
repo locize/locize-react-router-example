@@ -1,18 +1,19 @@
 /**
  * Locize project configuration.
  *
- * The values below point at a public demo project so the example works
- * out of the box. For your own project, swap them out — and source the
- * dev `apiKey` from a git-ignored env file (e.g. `.env.development`)
- * rather than committing it. Never bundle a write-enabled key into a
- * production build.
+ * The project id below points at a public demo project so the example
+ * works out of the box. For your own project, swap it out. No API key
+ * lives in the repository: the dev `apiKey` comes from a git-ignored env
+ * file (`VITE_LOCIZE_APIKEY` in `.env.development.local`). Never set it
+ * for a production build.
  *
  * Sign up at https://www.locize.com/?from=locize-react-router-example
  */
 export const locizeConfig = {
   projectId: 'f6d74b76-9677-4a0d-b400-86e1507397ab',
-  // Dev-only — used by saveMissing to push new keys to Locize.
-  apiKey: '1c2bbc21-027d-4f41-995a-e8beb451cdef',
+  // Dev-only: used by saveMissing to push new keys to Locize. Empty
+  // unless VITE_LOCIZE_APIKEY is set in a git-ignored env file.
+  apiKey: import.meta.env.VITE_LOCIZE_APIKEY as string | undefined,
   version: import.meta.env.PROD ? 'production' : 'latest',
   namespace: 'common',
   // CDN endpoint your Locize project lives on:

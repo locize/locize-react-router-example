@@ -29,10 +29,11 @@ React 19 · Vite 7.
 1. Create a free account and a project at <https://www.locize.com/?from=locize-react-router-example>,
    then grab your project id (and an API key if you want
    `saveMissing` writes during local dev).
-2. Either edit
+2. Either put your project id into
    [`app/locize.config.ts`](app/locize.config.ts) and
    [`package.json`'s `downloadLocales`/`syncLocales` scripts](package.json),
-   or keep the shipped demo-project credentials to try it out first.
+   or keep the shipped demo project id to try it out first. No API key
+   is shipped, see [Production safety](#production-safety).
 3. Pre-bundle the translations: `npm run downloadLocales` — pulls the
    latest published JSON from Locize into `app/locales/` (the JSON
    files there are committed as sane defaults so the example builds
@@ -110,12 +111,19 @@ Router v7 framework mode (full details in the
 
 ## Production safety
 
-The write-enabled `apiKey` is hardcoded in
-[`app/locize.config.ts`](app/locize.config.ts) only because the demo
-project is intentionally public. For your own project, source the
-dev apiKey from a git-ignored env file (e.g. read from
-`import.meta.env.VITE_LOCIZE_APIKEY` in dev, omit in prod) and never
-ship a write-enabled key in production builds.
+No API key is committed. [`app/locize.config.ts`](app/locize.config.ts)
+reads the dev `apiKey` from `import.meta.env.VITE_LOCIZE_APIKEY`, and
+`saveMissing` only runs in development when it is set:
+
+```sh
+# .env.development.local (gitignored)
+VITE_LOCIZE_APIKEY=your-dev-only-api-key
+```
+
+Never set it where you build for production: Vite inlines `VITE_*`
+values into the client bundle. The `syncLocales` script takes its key
+from a flag first, then from `apiKey` in a `.locize` file, then from
+`LOCIZE_API_KEY` in the environment.
 
 ## Scripts
 
