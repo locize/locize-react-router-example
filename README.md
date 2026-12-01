@@ -16,11 +16,7 @@ isInIframe fix and the hydration-mismatch popup fix) ·
 React 19 · Vite 7.
 
 > Migrating from Remix v2? See the companion
-> [`locize-remix-i18next-example`](https://github.com/locize/locize-remix-i18next-example)
-> (blog walkthrough:
-> [Part 1](https://www.locize.com/blog/remix-i18n?from=locize-react-router-example)
-> /
-> [Part 2](https://www.locize.com/blog/remix-i18next?from=locize-react-router-example))
+> [`locize-remix-i18next-example`](https://github.com/locize/locize-remix-i18next-example),
 > which stays on Remix v2 + `remix-i18next` 6.x for projects that
 > haven't moved to React Router v7 framework mode yet.
 
@@ -72,9 +68,7 @@ with `i18next-locize-backend` directly against the Locize CDN. This
 means content updates published in Locize show up on the next page
 view without a redeploy. The
 [`locize` in-context editor plugin](https://github.com/locize/locize)
-(append `?incontext=true` to the URL) and dev-only
-[`locize-lastused`](https://github.com/locize/locize-lastused) for
-unused-key tracking round out the integration.
+(append `?incontext=true` to the URL) rounds out the integration.
 
 `hydrateRoot` is wrapped in `startTransition` per React 19 + RR v7
 guidance.
@@ -85,6 +79,19 @@ Set in `app/entry.client.tsx` via `saveMissing: !isProduction`. When
 i18next requests a key that the loaded JSON doesn't yet have, it
 pushes the key to Locize so translators can fill it in — analogous
 to a build-time extraction step, but live during dev.
+
+### Keys the app no longer uses
+
+[i18next-cli](https://www.i18next.com/cli) finds the keys your code no
+longer uses by comparing your code (it reads TypeScript and TSX) with
+your translation files, here `app/locales/` as set in
+[`i18next.config.ts`](i18next.config.ts):
+`npx i18next-cli status --unused` lists them, and
+`npx i18next-cli extract` removes them from the files (it also writes
+the keys the code uses but the English files lack, with the code's
+default text). `npm run syncLocales -- --dry=false` then deletes the
+removed keys in Locize and uploads the new ones. More in
+[remove unused keys](https://www.locize.com/docs/best-practices?from=locize-react-router-example#6-remove-unused-keys).
 
 ### `locize@4.0.24` SSR + hydration safety
 

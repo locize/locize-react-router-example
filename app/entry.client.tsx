@@ -5,7 +5,6 @@ import i18next from 'i18next'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import Backend from 'i18next-locize-backend'
-import LastUsed from 'locize-lastused'
 import { locizePlugin } from 'locize'
 import { locizeConfig } from './locize.config'
 
@@ -20,16 +19,10 @@ const locizeOptions = {
 }
 
 async function main() {
-  if (!isProduction) {
-    // locize-lastused — sets a timestamp on every translation segment
-    // so unused keys can later be cleaned up in Locize. Dev-only.
-    i18next.use(LastUsed)
-  }
-
   await i18next
-    // locize in-context editor — open the page with ?locize=true to
-    // edit translations inline. The package was fixed in 4.0.23 to be
-    // SSR-safe in Node 20+ (Gatsby/Next/Astro/Nuxt SSR).
+    // The `locize` plugin's InContext editor: open the page with
+    // ?incontext=true to edit translations inline. The package was fixed
+    // in 4.0.23 to be SSR-safe in Node 20+ (Gatsby/Next/Astro/Nuxt SSR).
     .use(locizePlugin)
     // i18next-locize-backend — fetches fresh translations from the
     // Locize CDN on the client. The server-rendered HTML used the
@@ -58,7 +51,6 @@ async function main() {
       // from the <html lang> attribute and don't keep a separate cache.
       detection: { order: ['htmlTag'], caches: [] },
       backend: locizeOptions,
-      locizeLastUsed: locizeOptions,
       saveMissing: !isProduction,
       react: { useSuspense: false },
     })
